@@ -1,80 +1,116 @@
-# Sorting Concert
+# Sorting Concert 🎵
 
-**Algorithms in Motion. Data in Harmony.**
+### Algorithms in Motion. Data in Harmony.
 
-Sorting Concert is an interactive sorting algorithm visualizer and Web Audio synthesizer built as a portfolio-grade developer tool. Explore six classic sorting algorithms implemented manually in JavaScript, step forward and backward through every real operation, compare two algorithms side by side on identical input arrays, and hear data sort itself in real time.
+Sorting Concert is an interactive sorting algorithm visualizer that combines algorithms, animations, and sound.
 
-> *"Sorting, but make it music."*
+You can watch how different sorting algorithms work, control them step by step, move backward through their operations, and compare two algorithms using Race Mode. It also uses the Web Audio API to generate sounds while sorting takes place.
 
----
+I built this project to explore sorting algorithms in a more interactive way and experiment with how algorithms, visualization, and audio can work together.
 
 ## Features
 
-- **Six Real Sorting Implementations** — Bubble, Selection, Insertion, Merge, Quick, and Heap Sort written manually in plain JavaScript (never `Array.sort()`).
-- **Operation-Driven Visualization Engine** — Algorithms emit reversible event traces (`compare`, `swap`, `write`, `pivot`, `range`, `markSorted`, `complete`). Bars, statistics, explanations, and sound all respond to real recorded operations.
-- **Full Playback Controls** — Start, Pause, Resume, Replay, Reset, Shuffle, Generate Random Array, adjustable array size (5–100), and real-time speed control (1–100%).
-- **Custom Array Input & Validation** — Supports comma-separated integers including duplicates, sorted/reverse inputs, and negative values (rendered with a true proportional zero baseline).
-- **Step-by-Step Educational Mode** — Execute **Next Step**, **Previous Step**, or **Play All** with live plain-English explanations, operation badges, index highlights, and keyboard shortcuts (`Space`, `←`, `→`).
-- **Concert Mode (Web Audio API)** — Generates subtle musical tones mapped to element values using a single reused `AudioContext`. Includes mute/unmute, master volume, pentatonic Concert Mode toggle, three sound profiles (`Soft Synth`, `Marimba`, `Crystal`), and a test tone button.
-- **Algorithm Race Mode** — Pit any two algorithms against each other on an identical input snapshot with synchronized step playback, separate counters, completion badges, and a head-to-head comparison chart.
-- **Performance Analytics** — Live and post-run comparisons, swaps/writes (Merge Sort and Insertion Sort honestly track direct writes with 0 swaps), array accesses, elapsed playback time, and JS execution time with Recharts visualizations.
-- **Algorithm Reference Panel** — Automatically updates summary, step-by-step intuition, time/space complexities, stability, and in-place properties for the selected algorithm.
+- **6 Sorting Algorithms:** Bubble, Selection, Insertion, Merge, Quick, and Heap Sort, implemented manually without using JavaScript's built-in `Array.sort()`.
+- **Step-by-Step Execution:** Move forward or backward through individual sorting operations.
+- **Algorithm Race:** Compare two algorithms running on the same initial array.
+- **Concert Mode:** Generate sounds based on element values and sorting operations using the Web Audio API.
+- **Playback Controls:** Start, pause, resume, replay, reset, and shuffle.
+- **Custom Array Input:** Enter your own numbers, including duplicates and negative values.
+- **Speed Control:** Adjust animation speed while sorting is running.
+- **Performance Statistics:** Track comparisons, swaps, writes, array accesses, and execution time.
+- **Algorithm Information:** View time complexity, space complexity, stability, and in-place properties.
+- **Sound Profiles:** Choose between Soft Synth, Marimba, and Crystal.
+- **Pentatonic Mode:** Map generated tones to a pentatonic musical scale.
 
----
+## Supported Algorithms
+
+| Algorithm | Best | Average | Worst | Space | Stable |
+|---|---|---|---|---|---|
+| Bubble Sort | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Selection Sort | O(n²) | O(n²) | O(n²) | O(1) | No |
+| Insertion Sort | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Merge Sort | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes |
+| Quick Sort | O(n log n) | O(n log n) | O(n²) | O(log n)* | No |
+| Heap Sort | O(n log n) | O(n log n) | O(n log n) | O(1) | No |
+
+*Quick Sort uses O(log n) average auxiliary stack space and can use O(n) in the worst case.*
+
+## How It Works
+
+### 1. Sorting Operations
+
+Each sorting algorithm is implemented in a separate JavaScript file.
+
+Instead of directly updating the visualization during sorting, the algorithms record operations in a trace.
+
+The main operations include:
+
+- `compare` – compares two elements.
+- `swap` – exchanges two elements.
+- `write` – updates an array position.
+- `pivot` – highlights the current pivot.
+- `range` – highlights the current working section.
+- `markSorted` – marks elements in their final positions.
+- `complete` – indicates that sorting has finished.
+
+The visualization reads these operations to update the bars, highlights, and statistics.
+
+### 2. Forward and Backward Steps
+
+The `stepEngine.js` file handles moving through recorded operations.
+
+It supports both forward and backward execution. Previous values are stored so that changes can be reversed and the earlier array state can be restored.
+
+This allows individual sorting operations to be inspected instead of only watching the complete animation.
+
+### 3. Sound System
+
+Concert Mode uses the browser's native Web Audio API.
+
+- Element values are mapped to different frequencies.
+- Pentatonic Mode maps tones to a musical scale.
+- Different sorting operations can produce different sounds.
+- Volume and sound profiles can be adjusted.
+- A single AudioContext is reused during playback.
+
+No external audio library is used for sound generation.
+
+### 4. Playback System
+
+The `useSorting.js` custom React hook manages the sorting playback.
+
+It handles playback speed, pause and resume, step execution, and sorting state.
+
+The speed can also be adjusted while an animation is running without restarting the sorting process.
+
+## Algorithm Race Mode
+
+Race Mode lets you select any two supported sorting algorithms and run them on identical input arrays.
+
+Each algorithm maintains its own operation trace, progress, and statistics.
+
+The results section provides a comparison of:
+
+- Total recorded operations.
+- Number of comparisons.
+- Swaps and writes.
+- Array accesses.
+- JavaScript execution time.
+
+This makes it easier to understand how different algorithms behave on the same input.
 
 ## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| Frontend | React 18, Vite 6, JavaScript (ES Modules) |
-| Styling | Tailwind CSS 3 (dark zinc & purple palette) |
-| Animations | CSS Transitions & Framer Motion |
-| Icons | Lucide React |
-| Audio | Native Web Audio API (no external audio libraries) |
-| Charts | Recharts |
-
----
-
-## Supported Sorting Algorithms
-
-| Algorithm | Best | Average | Worst | Space | Stable | In-Place | Primary Mutation |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | --- |
-| **Bubble Sort** | `O(n)` | `O(n²)` | `O(n²)` | `O(1)` | Yes | Yes | Swaps (early exit) |
-| **Selection Sort** | `O(n²)` | `O(n²)` | `O(n²)` | `O(1)` | No | Yes | Swaps (≤ n − 1) |
-| **Insertion Sort** | `O(n)` | `O(n²)` | `O(n²)` | `O(1)` | Yes | Yes | Direct writes / shifts |
-| **Merge Sort** | `O(n log n)` | `O(n log n)` | `O(n log n)` | `O(n)` | Yes | No | Direct writes / merges |
-| **Quick Sort** | `O(n log n)` | `O(n log n)` | `O(n²)` | `O(log n)` | No | Yes | Swaps (Lomuto partition) |
-| **Heap Sort** | `O(n log n)` | `O(n log n)` | `O(n log n)` | `O(1)` | No | Yes | Swaps (max-heap) |
-
----
-
-## How the Engines Work
-
-### 1. Operation-Based Visualization Engine
-
-Each algorithm module in `src/algorithms/` takes an input array, clones it, performs the actual sort, and records an ordered array of **reversible delta events**:
-
-- `compare`: records compared indices, values, and explanation message (`+1` comparison).
-- `swap`: stores both `prevValues` and `newValues` (`+1` swap, `+4` accesses).
-- `write`: stores `prevValue` and `newValue` for shifts and merges (`+1` write).
-- `pivot` / `range`: highlights Quick Sort pivots and Merge/Partition subarrays.
-- `markSorted` / `complete`: marks indices finalized in their true sorted positions.
-
-`src/utils/stepEngine.js` provides pure `stepForward(state, steps)` and `stepBackward(state, steps)` transitions. Stepping backward restores overwritten values and unmarks only the indices newly added at that step via `addedSortedHistory` — guaranteeing exact undo with minimal memory usage.
-
-### 2. Web Audio API Engine (Concert Mode)
-
-`src/utils/audioEngine.js` manages a **single reused `AudioContext`** initialized strictly after a user gesture.
-
-- Values are normalized against the array's `[min, max]` range and mapped to frequencies.
-- In **Pentatonic Concert Mode**, pitches snap to a pentatonic scale (`A3` base) and swaps add a subtle harmonic interval so comparisons and exchanges sound distinct.
-- Short attack/decay envelopes prevent audio clicks, and voice capping limits polyphony so rapid playback stays comfortable.
-
-### 3. React Playback Loop
-
-`src/hooks/useSorting.js` uses `setTimeout` scheduling driven by refs (`playbackRef`, `statusRef`, `speedRef`) rather than impure `setState` updaters. Changing the speed slider mid-run adjusts the very next step delay immediately without interrupting or corrupting the sort trace.
-
----
+| Technology | Purpose |
+|---|---|
+| React 18 | User interface |
+| JavaScript | Sorting algorithms and application logic |
+| Vite 6 | Development and build tool |
+| Tailwind CSS 3 | Styling |
+| Framer Motion | Animations |
+| Lucide React | Icons |
+| Web Audio API | Sound generation |
+| Recharts | Performance charts |
 
 ## Project Structure
 
@@ -122,45 +158,77 @@ sorting-concert/
 └── vite.config.js
 ```
 
----
-
 ## Getting Started
 
-### Prerequisites
+### Requirements
 
-- Node.js 18+
-- npm 9+
+- Node.js 18 or later
+- npm 9 or later
 
-### Installation & Local Development
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Vipin-25-06/Sorting-concert.git
+```
+
+**2. Navigate to the project folder**
+
+```bash
+cd Sorting-concert
+```
+
+**3. Install dependencies**
 
 ```bash
 npm install
+```
+
+**4. Start the development server**
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (typically `http://localhost:5173`).
+Open the local URL provided by Vite, usually `http://localhost:5173`.
 
-### Verify Algorithms & Build for Production
+### Running Tests
+
+The project includes a script to verify the sorting implementations.
 
 ```bash
 npm run test:algorithms
+```
+
+The tests cover different input cases, including:
+
+- Random arrays.
+- Already sorted arrays.
+- Reverse sorted arrays.
+- Duplicate values.
+- Negative numbers.
+- Arrays containing identical values.
+- Small and larger arrays.
+
+They also check sorting correctness, input immutability, preservation of array elements, metric calculations, and forward/backward step execution.
+
+### Production Build
+
+```bash
 npm run build
 ```
 
-`npm run test:algorithms` runs all six sorting implementations across 11 edge-case datasets (random, already sorted, reverse sorted, duplicates, negative numbers, identical values, small arrays, and larger arrays), asserting input immutability, sorted output, multiset preservation, metric sums, and exact forward/backward step replay.
-
----
-
-## Screenshots
-
-*Add screenshots of your favorite visualizer run, Concert Mode controls, and Algorithm Race results here after capturing them locally.*
-
----
-
 ## Future Improvements
 
-- Additional algorithms (Shell Sort, Counting Sort, Radix Sort, Timsort overview).
-- Quick Sort pivot strategy selector (Last Element, First Element, Median-of-Three, Randomized).
-- Preset input generators (Nearly Sorted, Reverse Sorted, Few Unique, Sawtooth).
-- Exportable operation logs (JSON/CSV) for offline study.
-- Side-by-side Audio Concert panning (left/right stereo channels in Race Mode).
+Some features I would like to explore in future updates:
+
+- Adding Shell Sort, Counting Sort, and Radix Sort.
+- Different pivot selection methods for Quick Sort.
+- More array generation options.
+- Exporting sorting operations as JSON or CSV.
+- Adding stereo sound separation for both algorithms in Race Mode.
+
+---
+
+**Sorting Concert** — A small experiment combining data structures, algorithms, visualization, and sound.
